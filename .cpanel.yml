@@ -1,0 +1,20 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/cbtsmpam/evote/
+    - /bin/cp -R app $DEPLOYPATH
+    - /bin/cp -R bootstrap $DEPLOYPATH
+    - /bin/cp -R resources $DEPLOYPATH
+    - /bin/cp -R routes $DEPLOYPATH
+    - /bin/cp artisan $DEPLOYPATH
+    - /bin/cp composer.json $DEPLOYPATH
+    - /bin/cp composer.lock $DEPLOYPATH
+    - /bin/cp package.json $DEPLOYPATH
+    
+    # Public Folder Handling (Exclude excess files)
+    - /bin/mkdir -p $DEPLOYPATH/public
+    - /bin/cp -R public/build $DEPLOYPATH/public/
+    - /bin/cp public/index.php $DEPLOYPATH/public/
+    - /bin/cp public/.htaccess $DEPLOYPATH/public/
+    - /bin/cp public/favicon.ico $DEPLOYPATH/public/
+    - /bin/cp public/robots.txt $DEPLOYPATH/public/
