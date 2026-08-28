@@ -61,6 +61,12 @@ Route::prefix('admin')->middleware(['auth', AdminMiddleware::class])->group(func
     Route::put('/user',[SettingController::class,'updateUser'])->name('admin.user.update');
     Route::put('/user/pengumuman/',[SettingController::class,'setPengumuman'])->name('admin.user.pengumuman');
     Route::get('/votes',[VoteController::class, 'index'])->name('admin.vote.index');
+    
+    // OTP Management Routes
+    Route::get('/otp-management', [VoteController::class, 'otpIndex'])->name('admin.otp.index');
+    Route::post('/otp-management/generate-all', [VoteController::class, 'generateAllOtp'])->name('admin.otp.generateAll');
+    Route::get('/otp-management/print', [VoteController::class, 'printCards'])->name('admin.otp.print');
+
     Route::get('/ba',[BeritaAcaraController::class, 'index'])->name('admin.ba.index');
     Route::put('/ba',[BeritaAcaraController::class,'update'])->name('admin.ba.update');
     Route::get('/ba/download/{id}',[BeritaAcaraController::class, 'downloadWord'])->name('admin.ba.download');

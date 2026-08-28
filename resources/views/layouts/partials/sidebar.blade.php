@@ -38,6 +38,11 @@
                 </a>
             </li>
             <li class="sidebar-item">
+                <a class="sidebar-link {{ Request::is('admin/otp-management*') ? 'active' : '' }}" href="{{ route('admin.otp.index') }}">
+                    <i class="fa-solid fa-key"></i> <span class="align-middle">Manajemen OTP Siswa</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
                 <a class="sidebar-link {{ Request::is('admin/ba*') ? 'active' : '' }}" href="{{ route('admin.ba.index') }}">
                     <i class="fa-solid fa-file-word"></i> <span class="align-middle">Berita Acara</span>
                 </a>

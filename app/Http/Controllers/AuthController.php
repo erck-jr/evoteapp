@@ -31,17 +31,22 @@ class AuthController extends Controller
             ], 404);
         }
 
+        if ($siswa->has_voted) {
+            return new JsonResponse([
+                'errors' => 'Siswa sudah menggunakan hak pilihnya, tidak bisa membuat OTP.',
+            ], 422);
+        }
+
         $otp = rand(100000, 999999);
-        $expire_at = Carbon::now()->addMinutes(5);
 
         $siswa->update([
             'otp_code' => $otp,
-            'otp_expires_at' => $expire_at,
+            'otp_expires_at' => null,
         ]);
 
         return new JsonResponse([
             'otp' => $otp,
-            'expire_at' => $expire_at->translatedFormat('d F Y H:i'),
+            'expire_at' => '-',
         ], 200);
     }
 
@@ -58,12 +63,8 @@ class AuthController extends Controller
 
         $siswa = Siswa::where('nisn', $request->nisn)->first();
         
-        if($siswa->otp_code !== $request->otp ){
-            return redirect()->back()->with('error', 'OTP Tidak sesuai');
-        }
-        
-        if(now()->greaterThan($siswa->otp_expires_at)){
-            return redirect()->back()->with('error', 'OTP Kadaluarsa');
+        if(is_null($siswa->otp_code) || $siswa->otp_code !== $request->otp ){
+            return redirect()->back()->with('error', 'OTP Tidak sesuai atau sudah tidak berlaku');
         }
 
         Session::put('siswa_nisn', $siswa->nisn);
@@ -72,7 +73,6 @@ class AuthController extends Controller
             'otp_expires_at' => null,
         ]);
         return redirect()->route('siswa.dashboard')->with('success', 'Login berhasil!');
-        
     }
 
     /* ====================== LOGIN PANITIA ====================== */
