@@ -1,0 +1,3 @@
+[30-Aug-2025 16:47:14 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 7.0.33. in /home/cbtsmpam/evote/vendor/composer/platform_check.php on line 28
+[30-Aug-2025 16:47:45 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/cbtsmpam/evote/vendor/composer/platform_check.php on line 26
+[30-Aug-2025 16:47:47 UTC] PHP Fatal error:  Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.3.0". You are running 8.2.29. in /home/cbtsmpam/evote/vendor/composer/platform_check.php on line 26

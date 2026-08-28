@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chart Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      background: #333; /* biar jelas keliatan putih */
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myChart"></canvas>
+  <script>
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['A', 'B', 'C'],
+        datasets: [{
+          label: 'Data',
+          data: [12, 19, 3],
+          backgroundColor: ['red', 'blue', 'green']
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            ticks: {
+              color: '#ffffff'
+            }
+          },
+          y: {
+            ticks: {
+              color: '#ffffff'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: '#ffffff'
+            }
+          },
+          title: {
+            display: true,
+            text: 'Judul Chart',
+            color: '#ffffff'
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
