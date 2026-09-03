@@ -28,7 +28,11 @@
                     <a href="{{ route('siswa.votes') }}" class="btn btn-primary ms-2"><i class="fas fa-bars-progress me-2"></i>Mulai Memilih</a>
                 @else
                     <span class="badge bg-success fs-3">Anda Telah Memilih !!</span>
-                    <p class="text-muted mt-3">Terima Kash telah menggunakan pilihan anda</p>
+                    <p class="text-muted mt-3">Terima Kasih telah menggunakan hak pilih anda</p>
+                    <form action="{{ route('logout') }}" method="POST" class="mt-3">
+                        @csrf
+                        <button type="submit" class="btn btn-danger"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+                    </form>
                 @endif
             </div>
         </div>
