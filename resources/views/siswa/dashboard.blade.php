@@ -24,8 +24,22 @@
                     </div>
                 </div>
                 @if(!$siswa->has_voted)
-                    <span>Anda Belum Melakukan Pemilihan</span>
-                    <a href="{{ route('siswa.votes') }}" class="btn btn-primary ms-2"><i class="fas fa-bars-progress me-2"></i>Mulai Memilih</a>
+                    <div class="card border-primary shadow-lg rounded-4 mt-4">
+                        <div class="card-body p-4 text-center bg-light rounded-4">
+                            <h4 class="mb-3 fw-bold text-dark">Status: Belum Memilih</h4>
+                            <div class="d-flex justify-content-center align-items-center mb-4">
+                                <div class="form-check form-switch text-start">
+                                    <input class="form-check-input shadow-sm" type="checkbox" id="readyCheck" style="width: 3.5em; height: 1.75em; cursor: pointer; margin-top: 0;">
+                                    <label class="form-check-label fw-bold text-primary ms-3 mt-1" for="readyCheck" style="font-size: 1.2rem; cursor: pointer;">
+                                        SAYA SIAP MELAKUKAN PEMILIHAN
+                                    </label>
+                                </div>
+                            </div>
+                            <a href="{{ route('siswa.votes') }}" class="btn btn-secondary btn-lg px-4 py-3 fw-bold rounded-pill shadow disabled" id="btnMulai" style="font-size: 1.3rem; transition: all 0.3s; width: 100%; pointer-events: none;">
+                                <i class="fas fa-bars-progress me-2"></i> MULAI MEMILIH SEKARANG !
+                            </a>
+                        </div>
+                    </div>
                 @else
                     <span class="badge bg-success fs-3">Anda Telah Memilih !!</span>
                     <p class="text-muted mt-3">Terima Kasih telah menggunakan hak pilih anda</p>
@@ -101,7 +115,29 @@
     }
     document.addEventListener('DOMContentLoaded', function() {
         const tipeCart = document.getElementById('tipeCart');
-        generateChart('hasilVoteChart', labels, dataValues,tipeCart.value);
+        if (tipeCart) {
+            generateChart('hasilVoteChart', labels, dataValues, tipeCart.value);
+        }
+
+        // Toggle state of Mulai Memilih button
+        const readyCheck = document.getElementById('readyCheck');
+        const btnMulai = document.getElementById('btnMulai');
+        
+        if (readyCheck && btnMulai) {
+            readyCheck.addEventListener('change', function() {
+                if (this.checked) {
+                    btnMulai.classList.remove('btn-secondary', 'disabled');
+                    btnMulai.classList.add('btn-primary');
+                    btnMulai.style.pointerEvents = 'auto';
+                } else {
+                    btnMulai.classList.remove('btn-primary');
+                    btnMulai.classList.add('btn-secondary', 'disabled');
+                    btnMulai.style.pointerEvents = 'none';
+                }
+            });
+            // Trigger change on load to set initial state
+            readyCheck.dispatchEvent(new Event('change'));
+        }
     });
 </script>
 @endsection

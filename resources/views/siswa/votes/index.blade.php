@@ -43,14 +43,23 @@
                 @endforeach
             </div>
         </div>
-        <div class="col-12 d-flex justify-content-center">
-            <div class="form-check form-switch my-auto me-3">
-                <input class="form-check-input" type="checkbox" name="agree" id="agreCheck" required>
-                <label class="form-check-label" for="agree">
-                    saya yakin dengan pilihan saya.
-                </label>
+        <div class="col-12 mt-5 mb-4">
+            <div class="card border-success shadow-lg rounded-4 mx-auto" style="max-width: 700px; border-width: 3px !important;">
+                <div class="card-body p-4 p-md-5 text-center bg-light rounded-4">
+                    <h3 class="mb-4 fw-bold text-dark">Tahap Akhir Konfirmasi</h3>
+                    <div class="d-flex justify-content-center align-items-center mb-4">
+                        <div class="form-check form-switch text-start">
+                            <input class="form-check-input shadow-sm" type="checkbox" name="agree" id="agreCheck" required style="width: 4em; height: 2em; cursor: pointer; margin-top: 0;">
+                            <label class="form-check-label fw-bold text-success ms-3 mt-1" for="agreCheck" style="font-size: 1.5rem; cursor: pointer;">
+                                SAYA YAKIN DENGAN PILIHAN SAYA
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-lg px-5 py-3 fw-bold rounded-pill shadow" id="btnVote" disabled style="font-size: 1.5rem; transition: all 0.3s; width: 100%;">
+                        <i class="fas fa-paper-plane me-2"></i> KIRIM VOTE SEKARANG !
+                    </button>
+                </div>
             </div>
-            <button type="submit" class="btn btn-success"><i class="fas fa-circle-check"></i>Vote !</button>
         </div>
     </div>
 </form>
@@ -59,6 +68,22 @@
 @section('custom-js')
 <script>
     $(document).ready(function () {
+        // Toggle state of vote button
+        $('#agreCheck').on('change', function() {
+            if ($(this).is(':checked')) {
+                $('#btnVote').prop('disabled', false)
+                           .removeClass('btn-secondary')
+                           .addClass('btn-success');
+            } else {
+                $('#btnVote').prop('disabled', true)
+                           .removeClass('btn-success')
+                           .addClass('btn-secondary');
+            }
+        });
+
+        // Trigger change on load to set initial state
+        $('#agreCheck').trigger('change');
+
         $('.submit-form').on('submit', function (e) {
             e.preventDefault();
             Swal.fire({
